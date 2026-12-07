@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+vendor/
+cookies/
+*cookie*.json
+*token*.json
+**/data/works_real.json
+**/data/publish_plans.json
+**/data/*.tmp
+**/videos/
+*.log
+.DS_Store
+__MACOSX/

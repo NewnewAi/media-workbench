@@ -1,0 +1,182 @@
+<title>抖音 CLI 49→9</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版式：单栏长图式，手机优先；上半部讲「一夜 49→9」，下半部是 49 个功能的检索表 */
+:root{
+  --bg:#f6f6f3; --surface:#fcfcfb; --ink:#111110; --ink2:#52514e; --muted:#8a8984; --line:#e2e1dc;
+  --accent:#e34948;
+  --s-now:#2a78d6; --s-back:#1baf7a; --s-maybe:#eda100; --s-gone:#6250d6;
+  --f-display:"Noto Serif SC","Songti SC",serif; --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f0f0e; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f8e86; --line:#33332f;
+  --accent:#e66767; --s-now:#3987e5; --s-back:#199e70; --s-maybe:#c98500; --s-gone:#9085e9; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f0f0e; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f8e86; --line:#33332f;
+  --accent:#e66767; --s-now:#3987e5; --s-back:#199e70; --s-maybe:#c98500; --s-gone:#9085e9; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h2{font-size:22px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+p{margin:0;max-width:65ch;color:var(--ink2)}
+.hero{display:flex;flex-direction:column;gap:14px}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-family:var(--f-display)}
+.big .n{font-size:clamp(64px,16vw,132px);line-height:.9;font-variant-numeric:tabular-nums}
+.big .n.cut{color:var(--accent)}
+.big .arrow{font-size:clamp(28px,6vw,52px);color:var(--muted)}
+.big .unit{font-family:var(--f-body);font-size:15px;color:var(--ink2)}
+.sub{font-size:17px;color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45;padding:7px 10px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.note{font-size:12.5px;color:var(--muted)}
+.cuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cut{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface)}
+.cut b{font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.cut .t{font-weight:700}
+.cut .d{font-size:13.5px;color:var(--ink2)}
+.legend,.filters{display:flex;flex-wrap:wrap;gap:8px}
+.fbtn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.fbtn[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
+.fbtn:focus-visible,.row:focus-visible{outline:2px solid var(--s-now);outline-offset:2px}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.groups{display:flex;flex-direction:column;gap:22px}
+.group h3{margin:0 0 8px;font-size:14px;color:var(--ink2);font-weight:700;display:flex;gap:8px;align-items:baseline}
+.group h3 span{font-family:var(--f-mono);font-weight:400;color:var(--muted);font-size:12px}
+.rows{display:flex;flex-direction:column;gap:2px}
+.row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;background:var(--surface);border-radius:6px}
+.row .main{min-width:0;display:flex;flex-direction:column}
+.row .plain{font-weight:500}
+.row code{font-family:var(--f-mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.row .why{font-size:12.5px;color:var(--ink2)}
+.row .meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.chip{font-size:12px;font-weight:700;white-space:nowrap}
+.when{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cols .card{display:flex;flex-direction:column;gap:8px}
+.cols h3{margin:0;font-size:15px}
+.cols ul{margin:0;padding-left:18px;color:var(--ink2);font-size:13.5px;display:flex;flex-direction:column;gap:6px}
+.tag{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--muted);align-self:flex-start}
+footer{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+@media (max-width:520px){.row{grid-template-columns:10px minmax(0,1fr)}.row .meta{grid-column:2;align-items:flex-start;flex-direction:row;gap:10px}}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">douyin-open-cli · 官方安装包逐版对比 · 2026-12-03 → 12-04</div>
+    <h1 style="font-size:clamp(26px,5.4vw,40px)">抖音 CLI 上线刚好一天，官方命令表从 49 条砍到 9 条</h1>
+    <div class="big" aria-label="49 条砍到 9 条">
+      <span class="n">49</span><span class="arrow">→</span><span class="n cut">9</span>
+      <span class="unit">12-04 20:12 → 23:51，不到 4 小时</span>
+    </div>
+    <p class="sub">25 小时里官方连发 14 个版本。我们把每一版的安装包都下载下来，数了里面 skill 自带的「全部命令」表。</p>
+  </header>
+
+  <section class="card chart" aria-labelledby="c1">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px">
+      <h2 id="c1" style="font-size:17px;font-family:var(--f-body);font-weight:700">每个版本的官方命令条数</h2>
+      <span class="note">横轴是打包时间（北京时间），悬停看版本</span>
+    </div>
+    <svg id="step" viewBox="0 0 800 300" role="img" aria-label="命令条数随版本变化：0.0.39 为 47 条，1.0.7 和 1.0.8 为 49 条，1.0.9 为 38 条，1.0.11 为 26 条，1.0.12 为 9 条"></svg>
+    <div class="tip" id="tip"></div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2>三刀，砍的顺序</h2>
+    <div class="cuts">
+      <div class="cut"><b>1.0.9 · 21:51 · 49→38</b><span class="t">发视频、发评论、全部搜索</span><span class="d">能批量往外发、批量往回拉的先砍</span></div>
+      <div class="cut"><b>1.0.11 · 23:07 · 38→26</b><span class="t">观看历史、喜欢、关注、评论列表、作品详情</span><span class="d">你的行为记录和作品数据</span></div>
+      <div class="cut"><b>1.0.12 · 23:51 · 26→9</b><span class="t">AI 分身全部</span><span class="d">能替你回私信、回评论的那个</span></div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px" aria-labelledby="c2">
+    <h2 id="c2">49 个功能，逐条</h2>
+    <p>「会不会回来」是我们的推测，理由写在每一条下面。点上面的按钮只看某一类。</p>
+    <div class="filters" id="filters" role="group" aria-label="按推测筛选"></div>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <section class="cols" aria-label="推测">
+    <div class="card"><span class="tag">推测</span><h3>为什么砍</h3><ul>
+      <li>官方没发公告，介绍帖已删除。</li>
+      <li>顺序是：先批量发和搜 → 再个人行为记录 → 最后替你说话的 AI。</li>
+      <li>官方使用说明原文：「根据安全、合规或产品运营需要……下线全部或部分接口」。</li></ul></div>
+    <div class="card"><span class="tag">线索</span><h3>为什么赌它会回来</h3><ul>
+      <li>登录、自动升级、帮助一个没砍，壳子都在。</li>
+      <li>官方 skill 原文：「能否访问由服务端渠道、应用权限和用户授权决定」。</li>
+      <li>安装指南专门列了 5 个推广渠道，其中一个叫「商业化传播」。</li></ul></div>
+    <div class="card"><span class="tag">时间</span><h3>什么时候回来</h3><ul>
+      <li>12-16 至 12-18 火山引擎冬季 FORCE 大会，官网写「豆包大模型 全新重磅发布」。</li>
+      <li>今年 6 月夏季大会发豆包 2.1，同一周豆包上线付费版；200 元/月档「面向职场创作者」。</li>
+      <li>猜两个窗口：最快 12-16 前后；慢的话 2027 年年中。</li></ul></div>
+  </section>
+
+  <footer>
+    <span>数据：抖音官方 CDN 上 douyin-open-cli 0.0.39、1.0.0–1.0.12 的 linux-amd64 安装包，解包读取 skills/douyin-open-cli/SKILL.md「全部命令与子命令」表；时间为包内程序的打包时间换算成北京时间。只读文档，未运行程序。</span>
+    <span>「作品详情」「评论列表」等「大概率回来」的判断，依据是抖音开放平台官方文档里本来就给授权应用开放了评论管理、创建视频、视频数据这类能力。</span>
+    <span>整理：Newnew-AI · 2026-12-05</span>
+  </footer>
+</div>
+
+<script>
+const DATA = {"V": [{"v": "0.0.39", "t": "2026-12-03T23:06", "n": 47}, {"v": "1.0.0", "t": "2026-12-04T10:16", "n": 47}, {"v": "1.0.1", "t": "2026-12-04T11:59", "n": 47}, {"v": "1.0.2", "t": "2026-12-04T14:08", "n": 47}, {"v": "1.0.3", "t": "2026-12-04T14:09", "n": 47}, {"v": "1.0.4", "t": "2026-12-04T14:51", "n": 47}, {"v": "1.0.5", "t": "2026-12-04T15:38", "n": 47}, {"v": "1.0.6", "t": "2026-12-04T16:19", "n": 47}, {"v": "1.0.7", "t": "2026-12-04T20:08", "n": 49}, {"v": "1.0.8", "t": "2026-12-04T20:12", "n": 49}, {"v": "1.0.9", "t": "2026-12-04T21:51", "n": 38}, {"v": "1.0.10", "t": "2026-12-04T21:59", "n": 38}, {"v": "1.0.11", "t": "2026-12-04T23:07", "n": 26}, {"v": "1.0.12", "t": "2026-12-04T23:51", "n": 9}], "F": [{"c": "auth login", "plain": "扫码登录", "when": "还在", "p": "现在就能用", "why": "", "g": "登录"}, {"c": "auth status", "plain": "看登录还剩多久", "when": "还在", "p": "现在就能用", "why": "", "g": "登录"}, {"c": "auth logout", "plain": "退出登录", "when": "还在", "p": "现在就能用", "why": "", "g": "登录"}, {"c": "video list", "plain": "列出你自己发过的作品", "when": "还在", "p": "现在就能用", "why": "", "g": "作品"}, {"c": "video get", "plain": "看某条作品的详情（含数据）", "when": "1.0.11（23:07）", "p": "大概率回来", "why": "是你自己账号的数据；抖音开放平台给授权应用本来就开放这类数据", "g": "作品"}, {"c": "video text", "plain": "扒视频的文案", "when": "还在", "p": "现在就能用", "why": "", "g": "作品"}, {"c": "video parse", "plain": "扒视频文案（同上）", "when": "还在", "p": "现在就能用", "why": "", "g": "作品"}, {"c": "video upload", "plain": "上传视频文件", "when": "1.0.9（12-04 21:51）", "p": "大概率回来", "why": "设计了「你确认才发」（写操作要 --yes）；官方使用说明第一句就写了「发布抖音作品、评论」", "g": "发视频"}, {"c": "video upload-image", "plain": "上传封面图", "when": "1.0.9（12-04 21:51）", "p": "大概率回来", "why": "设计了「你确认才发」（写操作要 --yes）；官方使用说明第一句就写了「发布抖音作品、评论」", "g": "发视频"}, {"c": "video publish", "plain": "发布视频（你确认后才发）", "when": "1.0.9（12-04 21:51）", "p": "大概率回来", "why": "设计了「你确认才发」（写操作要 --yes）；官方使用说明第一句就写了「发布抖音作品、评论」", "g": "发视频"}, {"c": "search all", "plain": "全站综合搜索", "when": "1.0.9（12-04 21:51）", "p": "不一定", "why": "等于把全站内容开放给程序批量拉，平台最怕被拿去扒数据", "g": "搜索"}, {"c": "search video", "plain": "搜视频", "when": "1.0.9（12-04 21:51）", "p": "不一定", "why": "等于把全站内容开放给程序批量拉，平台最怕被拿去扒数据", "g": "搜索"}, {"c": "search image-text", "plain": "搜图文", "when": "1.0.9（12-04 21:51）", "p": "不一定", "why": "等于把全站内容开放给程序批量拉，平台最怕被拿去扒数据", "g": "搜索"}, {"c": "search users", "plain": "搜账号（找对标）", "when": "1.0.9（12-04 21:51）", "p": "不一定", "why": "等于把全站内容开放给程序批量拉，平台最怕被拿去扒数据", "g": "搜索"}, {"c": "search vision", "plain": "以图搜图", "when": "1.0.9（12-04 21:51）", "p": "不一定", "why": "等于把全站内容开放给程序批量拉，平台最怕被拿去扒数据", "g": "搜索"}, {"c": "comment list", "plain": "看作品下面的评论", "when": "1.0.11（23:07）", "p": "大概率回来", "why": "是你自己账号的数据；抖音开放平台给授权应用本来就开放这类数据", "g": "评论"}, {"c": "comment reply-list", "plain": "看评论下的回复", "when": "1.0.11（23:07）", "p": "大概率回来", "why": "是你自己账号的数据；抖音开放平台给授权应用本来就开放这类数据", "g": "评论"}, {"c": "comment create", "plain": "发评论", "when": "1.0.9（12-04 21:51）", "p": "大概率回来", "why": "同上，官方使用说明把「评论」写进产品定义；有 --yes 确认", "g": "评论"}, {"c": "comment reply", "plain": "回复评论", "when": "1.0.9（12-04 21:51）", "p": "大概率回来", "why": "同上，官方使用说明把「评论」写进产品定义；有 --yes 确认", "g": "评论"}, {"c": "user profile", "plain": "看账号资料", "when": "1.0.11（23:07）", "p": "大概率回来", "why": "是你自己账号的数据；抖音开放平台给授权应用本来就开放这类数据", "g": "账号与关系"}, {"c": "user likes", "plain": "看你点过赞的作品", "when": "1.0.11（23:07）", "p": "大概率回不来", "why": "是你的隐私行为记录，第二刀专门砍的这批", "g": "账号与关系"}, {"c": "user favorites", "plain": "看你的收藏夹", "when": "还在", "p": "现在就能用", "why": "", "g": "账号与关系"}, {"c": "user mutuals", "plain": "看互关好友", "when": "1.0.11（23:07）", "p": "大概率回不来", "why": "是你的隐私行为记录，第二刀专门砍的这批", "g": "账号与关系"}, {"c": "user following", "plain": "看你关注了谁", "when": "1.0.11（23:07）", "p": "大概率回不来", "why": "是你的隐私行为记录，第二刀专门砍的这批", "g": "账号与关系"}, {"c": "user follower-count", "plain": "看粉丝数", "when": "1.0.11（23:07）", "p": "大概率回来", "why": "是你自己账号的数据；抖音开放平台给授权应用本来就开放这类数据", "g": "账号与关系"}, {"c": "history video", "plain": "看你的视频观看历史", "when": "1.0.11（23:07）", "p": "大概率回不来", "why": "是你的隐私行为记录，第二刀专门砍的这批", "g": "历史记录"}, {"c": "history live", "plain": "看你的直播观看历史", "when": "1.0.11（23:07）", "p": "大概率回不来", "why": "是你的隐私行为记录，第二刀专门砍的这批", "g": "历史记录"}, {"c": "history comment", "plain": "看你发过的评论记录", "when": "1.0.11（23:07）", "p": "大概率回不来", "why": "是你的隐私行为记录，第二刀专门砍的这批", "g": "历史记录"}, {"c": "history search", "plain": "看你的搜索历史", "when": "1.0.9（12-04 21:51）", "p": "大概率回不来", "why": "是你的隐私行为记录，第二刀专门砍的这批", "g": "历史记录"}, {"c": "avatar create", "plain": "创建你的 AI 分身", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar agreement confirm", "plain": "同意分身协议", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar biz runtime update", "plain": "切换分身的运行方式", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar biz list", "plain": "看分身开了哪些场景", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar biz activate", "plain": "开通分身场景（评论区/私信/群聊）", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar biz close", "plain": "关闭分身场景", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar profile get", "plain": "看分身人设", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar profile update", "plain": "改分身人设", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar message send", "plain": "让分身发私信", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar comment create", "plain": "让分身发评论/回复", "when": "1.0.11（23:07）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar voice config", "plain": "分身录音配置", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar voice create", "plain": "用你的录音做分身音色", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar voice query", "plain": "查音色状态", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "avatar voice preview", "plain": "试听分身声音", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "high-code-avatar get", "plain": "自己写代码做分身：拿模板", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "high-code-avatar code upload", "plain": "上传分身代码", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "high-code-avatar publish start", "plain": "发布自写分身", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "high-code-avatar publish status", "plain": "看发布进度", "when": "1.0.12（23:51）", "p": "不一定", "why": "AI 替真人说话，涉及 AI 生成内容标识；兴趣卡发布帖里还在宣传分身，说明没放弃", "g": "AI 分身"}, {"c": "self update", "plain": "自动/手动升级", "when": "还在", "p": "现在就能用", "why": "", "g": "基础"}, {"c": "help [命令路径...]", "plain": "帮助", "when": "还在", "p": "现在就能用", "why": "", "g": "基础"}]};
+const STATE = {"现在就能用":{k:"now",label:"现在就能用"},"大概率回来":{k:"back",label:"大概率回来"},"不一定":{k:"maybe",label:"不一定"},"大概率回不来":{k:"gone",label:"大概率回不来"}};
+const ORDER = ["现在就能用","大概率回来","不一定","大概率回不来"];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function drawStep(){
+  const svg=document.getElementById('step'), tip=document.getElementById('tip');
+  const W=800,H=300,m={l:40,r:20,t:24,b:40};
+  const ts=DATA.V.map(d=>new Date(d.t+':00+08:00').getTime());
+  const t0=ts[0], t1=ts[ts.length-1]+40*60e3;
+  const x=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r), y=n=>m.t+(1-n/50)*(H-m.t-m.b);
+  const ink2=css('--ink2'), muted=css('--muted'), line=css('--line'), acc=css('--accent'), ink=css('--ink'), surf=css('--surface');
+  let s='';
+  [0,10,20,30,40,50].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${line}" stroke-width="1"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="${muted}" font-family="JetBrains Mono,monospace">${v}</text>`});
+  const ticks=[['2026-12-03T23:06','12-03 23:06 上线'],['2026-12-04T08:00','12-04 08:00'],['2026-12-04T16:00','16:00'],['2026-12-04T23:51','23:51']];
+  ticks.forEach(([t,l],i)=>{const X=x(new Date(t+':00+08:00').getTime());s+=`<text x="${X}" y="${H-m.b+20}" text-anchor="${i==0?'start':i==ticks.length-1?'end':'middle'}" font-size="11" fill="${muted}">${l}</text>`});
+  let d=`M${x(ts[0])},${y(DATA.V[0].n)}`;
+  for(let i=1;i<ts.length;i++){d+=` H${x(ts[i])} V${y(DATA.V[i].n)}`}
+  d+=` H${x(t1)}`;
+  s+=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`;
+  const cutStart=new Date('2026-12-04T20:12:00+08:00').getTime();
+  DATA.V.forEach((v,i)=>{const X=x(ts[i]),Y=y(v.n),hot=ts[i]>=cutStart;
+    s+=`<circle cx="${X}" cy="${Y}" r="4.5" fill="${hot?acc:ink}" stroke="${surf}" stroke-width="2"/>`;
+    s+=`<circle class="hit" data-i="${i}" cx="${X}" cy="${Y}" r="14" fill="transparent" tabindex="0"/>`});
+  [['1.0.8',49,'49 条（峰值）'],['1.0.12',9,'9 条']].forEach(([v,n,l])=>{const i=DATA.V.findIndex(d=>d.v==v);s+=`<text x="${x(ts[i])-6}" y="${y(n)-10}" text-anchor="end" font-size="13" font-weight="700" fill="${ink}">${l}</text>`});
+  const i0=0;s+=`<text x="${x(ts[i0])+4}" y="${y(DATA.V[i0].n)-10}" font-size="12" fill="${ink2}">首版 47 条</text>`;
+  svg.innerHTML=s;
+  const box=svg.parentElement;
+  const show=e=>{const i=+e.target.dataset.i,v=DATA.V[i],r=svg.getBoundingClientRect(),br=box.getBoundingClientRect();
+    const sx=r.width/W; tip.style.left=(r.left-br.left+x(ts[i])*sx)+'px'; tip.style.top=(r.top-br.top+y(v.n)*sx)+'px';
+    tip.textContent=`${v.v} · ${v.t.slice(5).replace('T',' ')} · ${v.n} 条`; tip.classList.add('on')};
+  svg.querySelectorAll('.hit').forEach(c=>{c.addEventListener('mouseenter',show);c.addEventListener('focus',show);c.addEventListener('mouseleave',()=>tip.classList.remove('on'));c.addEventListener('blur',()=>tip.classList.remove('on'))});
+}
+
+let filter=null;
+function drawList(){
+  const f=document.getElementById('filters');
+  const counts={};DATA.F.forEach(r=>counts[r.p]=(counts[r.p]||0)+1);
+  f.innerHTML=`<button class="fbtn" data-f="" aria-pressed="${filter===null}">全部 49</button>`+ORDER.map(p=>`<button class="fbtn" data-f="${p}" aria-pressed="${filter===p}"><span class="dot" style="background:var(--s-${STATE[p].k})"></span>${p} ${counts[p]||0}</button>`).join('');
+  f.querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.f||null;drawList()});
+  const groupsOrder=['发视频','评论','作品','搜索','账号与关系','历史记录','AI 分身','登录','基础'];
+  const g=document.getElementById('groups');
+  g.innerHTML=groupsOrder.map(name=>{
+    const rs=DATA.F.filter(r=>r.g===name&&(!filter||r.p===filter)); if(!rs.length) return '';
+    return `<div class="group"><h3>${name}<span>${rs.length} 条</span></h3><div class="rows">`+rs.map(r=>{
+      const k=STATE[r.p].k; const gone=r.when==='还在'?'还在':r.when.replace(/（.*?）/,'')+' 砍';
+      return `<div class="row" tabindex="0"><span class="dot" style="background:var(--s-${k})"></span><div class="main"><span class="plain">${r.plain}</span><code>${r.c}</code>${r.why?`<span class="why">${r.why}</span>`:''}</div><div class="meta"><span class="chip" style="color:var(--ink)">${r.p}</span><span class="when">${gone}</span></div></div>`}).join('')+`</div></div>`}).join('');
+}
+drawStep();drawList();
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',drawStep);
+new MutationObserver(drawStep).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script>

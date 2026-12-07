@@ -1,0 +1,12 @@
+douyin-open-cli auth login
+douyin-open-cli auth logout
+douyin-open-cli auth status
+douyin-open-cli --help
+douyin-open-cli help
+douyin-open-cli help video
+douyin-open-cli self update
+douyin-open-cli user favorites
+douyin-open-cli --version
+douyin-open-cli video list
+douyin-open-cli video parse
+douyin-open-cli video text

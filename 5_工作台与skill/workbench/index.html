@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studio Desk · 自媒体工作台</title>
+<link rel="icon" href="static/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="static/style.css" />
+</head>
+<body>
+<!-- 背景：彩色光斑，给玻璃折射用 -->
+<div class="bg" aria-hidden="true">
+  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i>
+  <i class="grain"></i>
+</div>
+
+<!-- 图标库（线性 24px，2px 描边） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/></symbol>
+    <symbol id="i-userplus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4Z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- 侧栏 -->
+  <aside class="side glass">
+    <div class="brand">
+      <img src="static/logo.svg" alt="" class="brand-mark" />
+      <div>
+        <div class="brand-name">Studio Desk</div>
+        <div class="brand-sub">自媒体工作台</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#overview" class="nav-item active"><svg><use href="#i-dash"/></svg>总览</a>
+      <a href="#top3" class="nav-item"><svg><use href="#i-flame"/></svg>2 秒劝退</a>
+      <a href="#table" class="nav-item"><svg><use href="#i-pulse"/></svg>逐条体检</a>
+      <a href="#publish" class="nav-item"><svg><use href="#i-send"/></svg>发布计划</a>
+      <a href="#dryrun" class="nav-item"><svg><use href="#i-shield"/></svg>安全预演</a>
+    </nav>
+    <div class="side-foot">
+      <div class="side-card">
+        <div class="side-card-h"><svg><use href="#i-cpu"/></svg>发布引擎</div>
+        <div class="side-card-v" id="side-engine">—</div>
+        <div class="side-card-s" id="side-engine-sub">social-auto-upload · MIT</div>
+      </div>
+      <div class="side-card lockcard">
+        <div class="side-card-h"><svg><use href="#i-lock"/></svg>安全锁已开启</div>
+        <div class="side-card-s">「一键发布」只做预演，不会真的发出去</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- 顶栏 -->
+    <header class="top glass">
+      <div class="top-l">
+        <div class="crumb">工作台 <span>/</span> 作品体检</div>
+        <h1>最近 <b id="count">10</b> 条作品，一眼看出哪条开头把人劝走了</h1>
+      </div>
+      <div class="top-r">
+        <span class="chip" id="chip-source"><svg><use href="#i-db"/></svg><span>数据源</span></span>
+        <span class="chip" id="chip-updated"><svg><use href="#i-clock"/></svg><span>—</span></span>
+        <button class="iconbtn" id="btn-refresh" title="刷新"><svg><use href="#i-refresh"/></svg></button>
+        <div class="avatar" id="avatar">我</div>
+      </div>
+    </header>
+
+    <div id="demo-banner" class="demo-banner hidden">
+      <svg><use href="#i-alert"/></svg>
+      <span>正在用<b>示例数据</b>预览界面（直接双击打开的网页读不到你的数据）。在 <code>workbench</code> 目录运行 <code>./start.sh</code>，再打开 <code>http://127.0.0.1:8765</code> 就是你自己账号的数据。</span>
+    </div>
+
+    <!-- 总览 -->
+    <section id="overview" class="grid-ov">
+      <div class="kpi glass" data-tone="red">
+        <div class="kpi-h"><span class="kpi-ic"><svg><use href="#i-exit"/></svg></span>平均 2 秒跳出</div>
+        <div class="kpi-v num" id="k-bounce">—</div>
+        <div class="kpi-s" id="k-bounce-s">过线 &lt; 42%</div>
+      </div>
+      <div class="kpi glass" data-tone="cyan">
+        <div class="kpi-h"><span class="kpi-ic"><svg><use href="#i-eye"/></svg></span>总播放</div>
+        <div class="kpi-v num" id="k-plays">—</div>
+        <div class="kpi-s" id="k-plays-s">最近 10 条合计</div>
+      </div>
+      <div class="kpi glass" data-tone="green">
+        <div class="kpi-h"><span class="kpi-ic"><svg><use href="#i-userplus"/></svg></span>千播涨粉最高</div>
+        <div class="kpi-v num" id="k-fans">—</div>
+        <div class="kpi-s" id="k-fans-s">过线 &gt; 3</div>
+      </div>
+      <div class="kpi glass" data-tone="violet">
+        <div class="kpi-h"><span class="kpi-ic"><svg><use href="#i-check"/></svg></span>全部过线</div>
+        <div class="kpi-v num" id="k-pass">—</div>
+        <div class="kpi-s">6 项指标全过的作品</div>
+      </div>
+
+      <div class="chart glass">
+        <div class="card-h">
+          <div><svg><use href="#i-pulse"/></svg>每条作品的 2 秒跳出率</div>
+          <div class="legend"><i class="lg-ok"></i>过线 <i class="lg-bad"></i>超线 <i class="lg-line"></i>42% 过线</div>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="rules glass">
+        <div class="card-h"><div><svg><use href="#i-layers"/></svg>过线标准</div><span class="muted sm">逐条打 ✓ / ✕ 的依据</span></div>
+        <div class="rule-grid" id="rules"></div>
+        <div class="card-h sub"><div>本号前 25% 水平</div><span class="muted sm" id="self-note"></span></div>
+        <div class="rule-grid self" id="rules-self"></div>
+      </div>
+    </section>
+
+    <!-- 劝退 Top3 -->
+    <section id="top3">
+      <div class="sec-h"><svg><use href="#i-flame"/></svg><h2>开头 2 秒就把人劝走的 3 条</h2><span class="muted">按 2 秒跳出率从高到低 · 每条给 3 个 ≤15 字的新开头</span></div>
+      <div class="top3" id="top3-grid"></div>
+    </section>
+
+    <!-- 明细 -->
+    <section id="table">
+      <div class="glass tablecard">
+        <div class="card-h"><div><svg><use href="#i-pulse"/></svg>逐条体检</div><span class="muted sm">主数字是千播值 / 百分比，小字是原始数 · 完播率只考核 20 秒以内的视频</span></div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>作品</th><th>时长</th><th>播放</th><th>2秒跳出</th><th>完播</th><th>千播赞</th><th>千播藏</th><th>千播评</th><th>千播涨粉</th><th>开头第一句</th><th>过线</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="insights">
+        <div class="glass insight"><div class="insight-ic g"><svg><use href="#i-trend"/></svg></div><div><h4>涨粉最高的 3 条有什么共同点</h4><p id="ins-fans"></p></div></div>
+        <div class="glass insight"><div class="insight-ic v"><svg><use href="#i-spark"/></svg></div><div><h4>下一条拍什么</h4><p id="ins-next"></p></div></div>
+      </div>
+    </section>
+
+    <!-- 发布计划 -->
+    <section id="publish">
+      <div class="sec-h"><svg><use href="#i-send"/></svg><h2>发布计划</h2><span class="muted" id="repo-line">dreammis/social-auto-upload · MIT</span></div>
+      <div class="pub">
+        <form class="glass form" id="plan-form" autocomplete="off">
+          <div class="card-h"><div><svg><use href="#i-film"/></svg>新建计划</div><span class="muted sm">保存在本地</span></div>
+          <label class="field"><span>视频</span>
+            <div class="inwrap"><svg><use href="#i-film"/></svg><select id="video-select"></select></div>
+            <input id="video-custom-path" class="hidden in" placeholder="本地视频路径，例如 videos/xxx.mp4" />
+          </label>
+          <label class="field"><span>标题 <em id="title-count">0 字</em></span>
+            <div class="inwrap"><svg><use href="#i-spark"/></svg><input id="plan-title" class="in" maxlength="30" placeholder="例：同一条视频，播放差了 1275 倍" /></div>
+          </label>
+          <div class="row2">
+            <label class="field"><span>话题</span>
+              <div class="inwrap"><svg><use href="#i-tag"/></svg><input id="plan-tags" class="in" placeholder="AI工具,效率" /></div>
+            </label>
+            <label class="field"><span>发布时间 <a href="#" id="btn-clear-schedule">立即发</a></span>
+              <div class="inwrap"><svg><use href="#i-cal"/></svg><input id="plan-schedule" class="in" type="datetime-local" /></div>
+            </label>
+          </div>
+          <div class="field"><span>平台</span><div class="plats" id="plats"></div></div>
+          <div class="actions">
+            <button type="submit" class="btn ghost"><svg><use href="#i-cal"/></svg>保存到队列</button>
+            <button type="button" class="btn primary" id="btn-save-run"><svg><use href="#i-send"/></svg>保存并一键发布</button>
+          </div>
+        </form>
+
+        <div class="pub-r">
+          <div class="glass queue">
+            <div class="card-h"><div><svg><use href="#i-cal"/></svg>发布队列 <b class="pill" id="plan-count">0</b></div><span class="safe"><svg><use href="#i-lock"/></svg>安全锁：只预演</span></div>
+            <div id="plans"></div>
+          </div>
+          <div class="glass dry" id="dryrun">
+            <div class="card-h"><div><svg><use href="#i-shield"/></svg>一键发布 · 预演回执</div><span class="muted sm" id="dry-time"></span></div>
+            <div id="dry-body"><div class="empty">点队列里的「一键发布」，这里会显示每一项检查结果</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot"><img src="static/logo.svg" alt="" /><span>Studio Desk · 只读你自己的账号 · 发布默认只预演</span><a href="https://github.com/dreammis/social-auto-upload" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>social-auto-upload</a></footer>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="static/demo-data.js"></script>
+<script src="static/app.js"></script>
+</body>
+</html>

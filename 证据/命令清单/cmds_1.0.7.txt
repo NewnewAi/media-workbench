@@ -1,0 +1,44 @@
+douyin-open-cli auth login
+douyin-open-cli auth logout
+douyin-open-cli auth status
+douyin-open-cli avatar agreement
+douyin-open-cli avatar biz
+douyin-open-cli avatar comment
+douyin-open-cli avatar create
+douyin-open-cli avatar message
+douyin-open-cli avatar profile
+douyin-open-cli avatar voice
+douyin-open-cli comment create
+douyin-open-cli comment list
+douyin-open-cli comment reply
+douyin-open-cli comment reply-list
+douyin-open-cli --help
+douyin-open-cli help
+douyin-open-cli help video
+douyin-open-cli high-code-avatar code
+douyin-open-cli high-code-avatar get
+douyin-open-cli high-code-avatar publish
+douyin-open-cli history comment
+douyin-open-cli history live
+douyin-open-cli history search
+douyin-open-cli history video
+douyin-open-cli search all
+douyin-open-cli search image-text
+douyin-open-cli search users
+douyin-open-cli search video
+douyin-open-cli search vision
+douyin-open-cli self update
+douyin-open-cli user favorites
+douyin-open-cli user follower-count
+douyin-open-cli user following
+douyin-open-cli user likes
+douyin-open-cli user mutuals
+douyin-open-cli user profile
+douyin-open-cli --version
+douyin-open-cli video get
+douyin-open-cli video list
+douyin-open-cli video parse
+douyin-open-cli video publish
+douyin-open-cli video text
+douyin-open-cli video upload
+douyin-open-cli video upload-image
